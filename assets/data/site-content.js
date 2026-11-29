@@ -150,13 +150,13 @@ window.SITE_CONTENT = {
 		],
 		defaultTab: "work",
 		work: [
-			{ title: "Associate Technical Architect", company: "Tavant Technologies", client:"Booking.com", location: "Bengaluru, India", from: "18/05/2026", to: "", techStack: "Java 21, Spring Boot, Kafka, AWS, MySQL, Prometheus (Mimir), OpenTelemetry, Grafana, Docker, Kubernetes, Harness" },
-			{ title: "Lead Software Engineer", company: "Dexian India Technologies Pvt. Ltd.", client:"Intuit", location: "Bengaluru, India", from: "17/04/2024", to: "22/04/2026", techStack: "Java, Spring Boot, AWS, Kafka, Microservices, Lambda, EC2, SQS, SNS, DynamoDB, S3, CloudWatch, PostgreSQL, Docker, Kubernetes, Argo CD, Splunk" },
-			{ title: "Software Developer II", company: "Oracle Cerner Healthcare Solutions India Pvt. Ltd.", client:"", location: "Bengaluru, India", from: "22/06/2020", to: "12/04/2024", techStack: "Java, CCL, AWS, Spring Boot, Microservices, Oracle SQL, EC2, Cloudwatch, Jenkins, Splunk" },
-			{ title: "Software Engineer", company: "Allegis Services India Pvt. Ltd (TEKsystems)", client: "Oracle Cerner", location: "Bengaluru, India", from: "20/01/2020", to: "19/06/2020", techStack: "Java, CCL, AWS, Spring Boot, Microservices, Oracle SQL, EC2, Cloudwatch, Jenkins, Splunk" },
-			{ title: "Software Engineer", company: "Southern Phone Company Limited", client: "", from: "02/12/2019", location: "Bengaluru, India", to: "17/01/2020", techStack: "Java, Spring Boot, Microservices, MySQL, Jenkins, Splunk" },
-			{ title: "Software Engineer", company: "Velocis Systems Pvt. Ltd.", client: "National Informatics Centre (NIC)", location: "Kolkata, India", from: "01/02/2019", to: "29/11/2019", techStack: "Java, Spring Boot, Microservices, PostgreSQL" },
-			{ title: "Junior Software Developer (Freelance)", company: "Icode Solutions", client: "KRE Properties (CRM Project)", location: "Kolkata, India", from: "02/01/2018", to: "31/01/2019", techStack: "Java, Spring Boot, JavaScript, jQuery, CSS, MySQL" },
+			{ title: "Associate Technical Architect", company: "Tavant Technologies", client:"Booking.com", location: "Bengaluru, India", from: "18/05/2026", to: "", techStack: "Java 21, Spring Boot, Kafka, AWS, MySQL, Prometheus (Mimir), OpenTelemetry, Grafana, Docker, Kubernetes, Harness", logo: "./assets/images/logos/tavant-logo.svg", clientLogo: "./assets/images/logos/booking-logo.svg" },
+			{ title: "Lead Software Engineer", company: "Dexian India Technologies Pvt. Ltd.", client:"Intuit", location: "Bengaluru, India", from: "17/04/2024", to: "22/04/2026", techStack: "Java, Spring Boot, AWS, Kafka, Microservices, Lambda, EC2, SQS, SNS, DynamoDB, S3, CloudWatch, PostgreSQL, Docker, Kubernetes, Argo CD, Splunk", logo: "./assets/images/logos/dexian-logo.svg", clientLogo: "./assets/images/logos/intuit-logo.svg" },
+			{ title: "Software Developer II", company: "Oracle Cerner Healthcare Solutions India Pvt. Ltd.", client:"", location: "Bengaluru, India", from: "22/06/2020", to: "12/04/2024", techStack: "Java, CCL, AWS, Spring Boot, Microservices, Oracle SQL, EC2, Cloudwatch, Jenkins, Splunk", logo: "./assets/images/logos/oracle-logo.svg" },
+			{ title: "Software Engineer", company: "Allegis Services India Pvt. Ltd (TEKsystems)", client: "Oracle Cerner", location: "Bengaluru, India", from: "20/01/2020", to: "19/06/2020", techStack: "Java, CCL, AWS, Spring Boot, Microservices, Oracle SQL, EC2, Cloudwatch, Jenkins, Splunk", logo: "./assets/images/logos/teksystems-logo.svg", clientLogo: "./assets/images/logos/oracle-logo.svg" },
+			{ title: "Software Engineer", company: "Southern Phone Company Limited", client: "", from: "02/12/2019", location: "Bengaluru, India", to: "17/01/2020", techStack: "Java, Spring Boot, Microservices, MySQL, Jenkins, Splunk", logo: "./assets/images/logos/southern-phone-logo.svg" },
+			{ title: "Software Engineer", company: "Velocis Systems Pvt. Ltd.", client: "National Informatics Centre (NIC)", location: "Kolkata, India", from: "01/02/2019", to: "29/11/2019", techStack: "Java, Spring Boot, Microservices, PostgreSQL", logo: "./assets/images/logos/velocis-logo.svg", clientLogo: "./assets/images/logos/nic-logo.svg" },
+			{ title: "Junior Software Developer (Freelance)", company: "Icode Solutions", client: "", location: "Kolkata, India", from: "02/01/2018", to: "31/01/2019", techStack: "Java, Spring Boot, JavaScript, jQuery, CSS, MySQL" },
 		],
 		education: [
 			{ title: "Master of Computer Applications (MCA)", subtitle: "Heritage Institute of Technology", location: "Kolkata, India", from: "2015", to: "2018" },
@@ -168,7 +168,7 @@ window.SITE_CONTENT = {
 		sectionSubtitle: "Production systems and platforms I’ve designed and built",
 		items: [
 			{
-				tab: "Tavant - Payout Config Change Coordinator",
+				tab: "Tavant - Partner Payments",
 				tabIcon: "uil-chart-line",
 				title: "Payout Config Change Coordinator (PC3)",
 				company: "Booking.com",

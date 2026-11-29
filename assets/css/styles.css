@@ -627,6 +627,83 @@ img {
 	transform: translate(6px, -7px);
 }
 
+.sm-qualification-head {
+	display: flex;
+	align-items: center;
+	column-gap: 0.6rem;
+	margin-bottom: 0.1rem;
+}
+
+.sm-qualification-head .sm-qualification-title {
+	margin-bottom: 0;
+}
+
+/* Client and employer logos side by side, both full size; the second overlaps the first a little. */
+.sm-qualification-logos {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+}
+
+.sm-qualification-logo {
+	display: block;
+	width: 2.25rem;
+	height: 2.25rem;
+	border-radius: 50%;
+	object-fit: cover;
+	background-color: var(--container-color);
+	/* light mode: a clear grey outline + shadow, so white logos stand out on the light page; the body-colour ring
+	   outside it separates the two overlapping logos */
+	box-shadow: 0 0 0 1.5px rgba(36, 43, 40, 0.3), 0 0 0 3.5px var(--body-color), 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+/* the logo image covers the initials badge underneath (shown while it loads, or if it fails) */
+.sm-qualification-logo {
+	position: relative;
+	overflow: hidden;
+	cursor: default;
+}
+
+.sm-qualification-logo-img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+/* the client's logo (first) always sits on top of the employer's */
+.sm-qualification-logos .sm-qualification-logo:first-child {
+	position: relative;
+	z-index: 1;
+}
+
+/* no logo image: the initials on a soft tint of a colour picked from the name (--h = hue, set by content-loader.js) */
+.sm-qualification-logo--initials {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.95rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	color: hsl(var(--h, 210), 42%, 30%);
+	background: hsl(var(--h, 210), 40%, 91%);
+}
+
+body.dark-theme .sm-qualification-logo--initials {
+	color: hsl(var(--h, 210), 55%, 82%);
+	background: hsl(var(--h, 210), 22%, 26%);
+}
+
+body.dark-theme .sm-qualification-logo {
+	box-shadow: 0 0 0 2px var(--body-color), 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.sm-qualification-logo--badge {
+	margin-left: -0.55rem;
+}
+
 .sm-journey [data-content] {
 	display: none;
 }

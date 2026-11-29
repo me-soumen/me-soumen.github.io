@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Velocis Systems">
+	<!-- From the official logo: Velocis Systems. -->
+	<rect x="0" y="0" width="64" height="64" rx="15" fill="#ffffff"/>
+	<svg x="10" y="9.7" width="44" height="44.6" viewBox="520 86 276 280">
+<defs>
+  <style type="text/css">
+   <![CDATA[
+    .fil1 {fill:#27A7C7}
+    .fil0 {fill:#2A7091}
+    .fil2 {fill:url(#id0)}
+   ]]>
+  </style>
+  <linearGradient id="id0" gradientUnits="userSpaceOnUse" x1="717.287" y1="318.445" x2="717.287" y2="102.189">
+   <stop offset="0" style="stop-opacity:1; stop-color:#4C4C4D"/>
+   <stop offset="1" style="stop-opacity:1; stop-color:#E7E8E8"/>
+  </linearGradient>
+ </defs>
+<path class="fil0" d="M684 104l-3 -1 -2 0 1 0c-5,0 -10,-1 -16,-1 -58,-6 -114,42 -129,97 -3,10 -4,20 -5,31 1,4 4,21 21,38l0 -3c8,-84 86,-142 167,-126 -11,-27 -27,-34 -34,-35z"/>
+<path class="fil1" d="M530 229c0,0 2,29 39,53 44,30 117,53 151,28 0,0 -17,26 -63,36 -45,10 -107,-17 -121,-63 -5,-17 -6,-37 -6,-54z"/>
+<path class="fil2" d="M700 318c7,-1 13,-3 20,-8 61,-71 66,-202 -48,-208 68,23 74,127 51,183 -4,14 -12,26 -23,33z"/>
+	</svg>
+</svg>

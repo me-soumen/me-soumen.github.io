@@ -132,11 +132,52 @@
 		);
 	}
 
+	/* Initials for a name without a logo: "KRE Properties (CRM Project)" → "KP", "Icode Solutions" → "IS". */
+	function initialsOf(name) {
+		var words = String(name || "").replace(/\(.*?\)/g, " ").split(/[\s.&,-]+/).filter(function (w) {
+			return w && !/^(pvt|ltd|limited|india|inc|llc)$/i.test(w);
+		});
+		return (words.slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join("")) || "?";
+	}
+
+	/* A stable colour per name (hue 0–359), so a company always gets the same gradient. */
+	function hueOf(name) {
+		var h = 0;
+		String(name || "").split("").forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) % 360; });
+		return h;
+	}
+
+	/* One round logo: the initials badge, with the image on top. While the image loads, or if it can't, the initials
+	   show (a failed image removes itself). Hover shows the name. */
+	function logoHtml(src, name, extraClass) {
+		var label = String(name || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+		var h = '<span class="sm-qualification-logo sm-qualification-logo--initials' + (extraClass ? " " + extraClass : "") +
+			'" style="--h:' + hueOf(name) + '" title="' + label + '" role="img" aria-label="' + label + '">' + initialsOf(name);
+		if (src && String(src).trim()) {
+			h += '<img src="' + src + '" alt="" class="sm-qualification-logo-img" loading="lazy" onerror="this.remove()">';
+		}
+		return h + "</span>";
+	}
+
+	/* Work entries: the client's logo first (on top), then the employer's; no client = the employer's alone. */
+	function qualificationLogosHtml(it) {
+		if (!it || !it.company) return "";
+		var h = '<div class="sm-qualification-logos">';
+		if (it.client && String(it.client).trim()) {
+			h += logoHtml(it.clientLogo, it.client) + logoHtml(it.logo, it.company, "sm-qualification-logo--badge");
+		} else {
+			h += logoHtml(it.logo, it.company);
+		}
+		return h + "</div>";
+	}
+
 	function qualificationItemBody(it, kind) {
 		var h =
+		'<div class="sm-qualification-head">' +
+		(kind === "work" ? qualificationLogosHtml(it) : "") +
 		'<h3 class="sm-qualification-title">' +
 		(it.title != null ? it.title : "") +
-		"</h3>";
+		"</h3></div>";
 
 		if (kind === "work") {
 			var company =
