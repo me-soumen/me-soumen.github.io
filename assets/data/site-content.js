@@ -260,6 +260,14 @@ window.SITE_CONTENT = {
 		sectionSubtitle: "Side projects and experiments",
 		projects: [
 			{
+				image: "./assets/images/project-life-trails.jpg",
+				imageAlt: "Life Trails — a private timeline of life, family and friends",
+				title: "Life Trails",
+				description: "Private, invite-only timeline of life — moments with photos and places, a family tree and friends, with 2-step sign-in. React and Spring Boot, self-hosted on my NAS with its own feature-flag & secrets service and visitor analytics.",
+				projectButton: "Open",
+				linkUrl: "https://life.trails.click"
+			},
+			{
 				image: "./assets/images/projects2.jpg",
 				imageAlt: "CAS PDF parser",
 				title: "CAS PDF parser",
@@ -290,14 +298,6 @@ window.SITE_CONTENT = {
 				description: "Hobby project to log and track soil samples — records location, date, and metadata for each sample. Built as a lightweight field documentation tool.",
 				projectButton: "Open",
 				linkUrl: "https://soil.trails.click"
-			},
-			{
-				image: "./assets/images/projects3.jpg",
-				imageAlt: "Play Trails — personal play time tracker",
-				title: "Play Trails",
-				description: "Personal tracker for leisure and hobby time — logs activities, visualises how free time is spent, and helps build a habit of intentional play.",
-				projectButton: "Open",
-				linkUrl: "https://play.trails.click"
 			}
 		]
 	},
