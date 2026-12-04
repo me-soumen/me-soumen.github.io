@@ -377,7 +377,7 @@
 			h +=
 			'<a href="' +
 			p.linkUrl +
-			'" target="_blank" rel="noopener noreferrer" class="button button--flex button--small sm-portfolio-button">' +
+			'" data-trails-click="project: ' + p.title + '" target="_blank" rel="noopener noreferrer" class="button button--flex button--small sm-portfolio-button">' +
 			btn +
 			'<i class="uil uil-arrow-right sm-button-icon"></i></a>';
 			h += "</div></div>";

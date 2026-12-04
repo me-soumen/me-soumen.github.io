@@ -8,6 +8,8 @@
 //   initVisits({ app: 'life-trails', url: 'https://visits.trails.click', env: 'prod' })   once, at start
 //   trackPageview(path)        on every route change
 //   identify(userId)           when someone is signed in (also on page load with a session); reset() on sign-out
+//   trackClick(name, href)     a click worth counting (e.g. which app was opened from a launcher page)
+// Clicks without code: any element with data-trails-click="<name>" (e.g. a link) is counted when clicked.
 //
 // - visitor id: random id kept in localStorage (one per browser, no cookie); session: new after 30 min idle
 // - "leave" with the time spent when the page changes or the tab is hidden; unsent notes are retried later
@@ -221,6 +223,24 @@ export function identify(userId) {
     try { if (window.sessionStorage.getItem(IDENTIFIED_KEY) === userId) return; } catch { /* ignore */ }
     send([{ type: 'identify', app: VISITS.app, env: VISITS.env, eventId: uuid(), visitorId: visitorId(), userId }]);
     try { window.sessionStorage.setItem(IDENTIFIED_KEY, userId); } catch { /* ignore */ }
+}
+
+/** A click worth counting: `name` says what (e.g. "life-trails"), `href` where it leads. Sent at once (beacon). */
+export function trackClick(name, href = null) {
+    if (!visitsEnabled() || !name) return;
+    const session = touchSession();
+    send([{
+        type: 'click', app: VISITS.app, env: VISITS.env, eventId: uuid(), visitorId: visitorId(),
+        sessionId: session.id, pageviewId: current?.pageviewId ?? null, occurredAt: new Date().toISOString(),
+        path: location.pathname, target: String(name), href
+    }], { beacon: true });
+}
+
+if (typeof document !== 'undefined') {
+    document.addEventListener('click', (e) => {
+        const el = e.target instanceof Element ? e.target.closest('[data-trails-click]') : null;
+        if (el) trackClick(el.dataset.trailsClick, el.getAttribute('href'));
+    }, true);
 }
 
 /** Signed out: the next sign-in links again. Earlier visits keep their user. */

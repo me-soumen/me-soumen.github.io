@@ -358,7 +358,7 @@ window.SITE_CONTENT = {
 	footer: {
 		title: "Soumen Mukherjee",
 		subtitle: "Software engineer (Java, Spring Boot, AWS)",
-		copyHtml: "&#169; Soumen Mukherjee · All Rights Reserved · <a href=\"https://trails.click\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: inherit;\">Trails Labs</a>",
+		copyHtml: "&#169; Soumen Mukherjee · All Rights Reserved · <a href=\"https://trails.click\" data-trails-click=\"trails.click\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: inherit;\">Trails Labs</a>",
 		items: [
 			{ label: "About", href: "#profile" },
 			{ label: "Skills", href: "#tech-stack" },
